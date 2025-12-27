@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WorkFlow Pro - Modern SaaS Homepage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for stars -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --primary: #3b82f6;
+      --primary-soft: #dbeafe;
+      --text-main: #1e293b;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --spacing: 3rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { 
+      color: var(--primary); 
+      text-decoration: underline;
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      border-radius: 12px;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost { 
+      background: transparent; 
+      color: var(--text-main); 
+    }
+
+    .btn-ghost:hover { 
+      background: rgba(59, 130, 246, 0.1); 
+    }
+
+    .btn-primary { 
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
+      color: white; 
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Hero */
+    .dashboard-preview {
+  background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.2rem;
+  box-shadow: 0 30px 80px rgba(30, 41, 59, 0.15);
+}
+
+.dashboard-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 8px);
+}
+
+
+    .hero { 
+      padding: var(--spacing) 0 var(--spacing); 
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span { 
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 450px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    /* Section base */
+
+    section { 
+      padding: var(--spacing) 0; 
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-soft);
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* Cards & Grids */
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .card.feature, .card.step { background: #fafbfc; }
+
+    .card.highlight {
+      background: linear-gradient(135deg, var(--primary-soft), #f0f9ff);
+      border-color: var(--primary);
+      box-shadow: 0 20px 60px rgba(59, 130, 246, 0.15);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card-text {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Step numbers */
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pricing */
+
+    .price-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.5rem 0 0.8rem 0;
+    }
+
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-list {
+      list-style: none;
+      margin-bottom: 1.8rem;
+    }
+
+    .price-list li {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .price-list li i {
+      color: #10b981;
+      font-size: 0.8rem;
+      margin-top: 3px;
+      min-width: 16px;
+    }
+
+    .price-footer { margin-top: auto; }
+
+    .btn-full { width: 100%; padding: 0.8rem; }
+
+    /* FAQ */
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    /* Testimonials */
+
+    .test-header {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .avatar.girl { background: linear-gradient(135deg, #f472b6, #ec4899); color: white; }
+    .avatar.boy { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+
+    .test-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .test-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .test-role {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .test-stars {
+      color: #f59e0b;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: var(--spacing) 0;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 1024px) {
+      .hero-grid, .grid-3, .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 2rem 0; }
+      section { padding: 2rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="nav">
+          <div class="nav-left">
+            <div class="logo-mark">W</div>
+            <div class="logo-text">WorkFlow Pro</div>
+          </div>
+          <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#feedback">Feedback</a>
+          </nav>
+          <div class="nav-cta">
+            <button class="btn btn-ghost">Log in</button>
+            <button class="btn btn-primary">Start free trial</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                New · AI-powered workflow automation
+              </div>
+              <h1 class="hero-title">
+                Run your workflow <span>on autopilot.</span>
+              </h1>
+              <p class="hero-sub">
+                Automate repetitive work, align your entire team, and keep every project on track with one simple, powerful workspace.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary">Get started in 2 minutes</button>
+                <button class="btn btn-ghost">Book a live demo</button>
+              </div>
+              <div class="hero-meta">
+                <span>✓ 14-day free trial</span>
+                <span>✓ No credit card required</span>
+                <span>✓ Trusted by 2k+ teams</span>
+              </div>
+            </div>
+            <div class="dashboard-preview">
+  <img 
+    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" 
+    alt="Workflow Pro Dashboard Preview"
+  />
+</div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Powerful features -->
+      <section id="features" class="features">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Powerful features, simple to use.</h2>
+            <p class="section-sub">
+              Everything you need to move work forward faster without adding complicated tools or endless meetings.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card feature">
+              <h3 class="card-title">Centralized dashboard</h3>
+              <p class="card-text">
+                See projects, tasks, and key metrics in one clean view so everyone knows what matters now.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3 class="card-title">Smart automations</h3>
+              <p class="card-text">
+                Trigger handoffs, alerts, and approvals automatically with simple rule-based workflows—no code needed.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3 class="card-title">Team collaboration</h3>
+              <p class="card-text">
+                Keep comments, files, and updates together so decisions never get lost in chat threads or email chains.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how" class="how">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">How it works in 3 steps.</h2>
+            <p class="section-sub">
+              Go from sign-up to live automations in less than an afternoon.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card step">
+              <div class="step-header">
+                <div class="step-number">1</div>
+                <h3 class="card-title">Connect your tools</h3>
+              </div>
+              <p class="card-text">
+                Link your CRM, email, Slack, and task apps with secure integrations in just a few clicks.
+              </p>
+            </div>
+            <div class="card step">
+              <div class="step-header">
+                <div class="step-number">2</div>
+                <h3 class="card-title">Set up workflows</h3>
+              </div>
+              <p class="card-text">
+                Choose from templates or drag-and-drop to create custom automations for your exact needs.
+              </p>
+            </div>
+            <div class="card step">
+              <div class="step-header">
+                <div class="step-number">3</div>
+                <h3 class="card-title">Launch & track</h3>
+              </div>
+              <p class="card-text">
+                Turn on your automations and monitor real-time performance with built-in analytics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Simple pricing for every team.</h2>
+            <p class="section-sub">
+              Start free, upgrade as your team and workflows grow. Cancel anytime.
+            </p>
+          </div>
+          <div class="grid-3">
+            <!-- Basic - Free -->
+            <div class="card">
+              <h3 class="card-title">Basic</h3>
+              <div>Perfect for individuals and small teams getting started</div>
+              <div class="price-value">$0<span style="font-size: 0.6em;">/month</span></div>
+              <div class="price-note">Forever free plan</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i><span>Up to 3 active projects</span></li>
+                <li><i class="fa-solid fa-check"></i><span>5 team members</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Core automations</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Email support</span></li>
+              </ul>
+              <div class="price-footer">
+                <button class="btn btn-primary btn-full">Get started free</button>
+              </div>
+            </div>
+
+            <!-- Pro -->
+            <div class="card highlight">
+              <h3 class="card-title">Pro</h3>
+              <div>Most popular for growing teams</div>
+              <div class="price-value">$39<span style="font-size: 0.6em;">/month</span></div>
+              <div class="price-note">Billed monthly</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i><span>Unlimited projects</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Up to 20 team members</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Advanced workflows</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Priority support</span></li>
+                <li><i class="fa-solid fa-check"></i><span>API access</span></li>
+              </ul>
+              <div class="price-footer">
+                <button class="btn btn-primary btn-full">Start Pro trial</button>
+              </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="card">
+              <h3 class="card-title">Enterprise</h3>
+              <div>For large teams with custom needs</div>
+              <div class="price-value">$199<span style="font-size: 0.6em;">/month</span></div>
+              <div class="price-note">or custom pricing</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i><span>Everything in Pro</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Unlimited team members</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Dedicated support</span></li>
+                <li><i class="fa-solid fa-check"></i><span>SSO & compliance</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Custom onboarding</span></li>
+              </ul>
+              <div class="price-footer">
+                <button class="btn btn-primary btn-full">Contact sales</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="faq">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Frequently asked questions.</h2>
+            <p class="section-sub">
+              Common questions from teams just like yours.
+            </p>
+          </div>
+          <div class="faq-grid">
+            <div class="card">
+              <div class="faq-q">Do you offer a free trial?</div>
+              <div class="card-text">
+                Yes! Basic plan is free forever. Pro plan includes 14-day full access trial—no credit card required.
+              </div>
+            </div>
+            <div class="card">
+              <div class="faq-q">Can I change plans anytime?</div>
+              <div class="card-text">
+                Absolutely. Upgrade, downgrade, or cancel from your account settings anytime. No long-term contracts.
+              </div>
+            </div>
+            <div class="card">
+              <div class="faq-q">Is my data secure?</div>
+              <div class="card-text">
+                Yes. We use enterprise-grade encryption, regular backups, and SOC 2 compliant security practices.
+              </div>
+            </div>
+            <div class="card">
+              <div class="faq-q">What integrations do you support?</div>
+              <div class="card-text">
+                50+ native integrations including Slack, Gmail, HubSpot, Jira, GitHub, and thousands more via Zapier.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer feedback -->
+      <section id="feedback" class="feedback">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">What teams are saying.</h2>
+            <p class="section-sub">
+              Real feedback from customers using WorkFlow Pro every day.
+            </p>
+          </div>
+          <div class="grid-3">
+            <!-- Girl 1 -->
+            <div class="card">
+              <div class="test-header">
+                <div class="avatar girl">👩</div>
+                <div class="test-meta">
+                  <div class="test-name">Meera Sharma</div>
+                  <div class="test-role">Product Manager</div>
+                  <div class="test-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="card-text">
+                "Clean interface and powerful automations. Our team finally has one place to track everything without spreadsheets."
+              </p>
+            </div>
+
+            <!-- Boy -->
+            <div class="card">
+              <div class="test-header">
+                <div class="avatar boy">👨</div>
+                <div class="test-meta">
+                  <div class="test-name">Aarav Patel</div>
+                  <div class="test-role">Head of Operations</div>
+                  <div class="test-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="card-text">
+                "Reduced onboarding time by 40%. Customers now feel the speed difference immediately."
+              </p>
+            </div>
+
+            <!-- Girl 2 -->
+            <div class="card">
+              <div class="test-header">
+                <div class="avatar girl">👩</div>
+                <div class="test-meta">
+                  <div class="test-name">Priya Desai</div>
+                  <div class="test-role">Customer Success</div>
+                  <div class="test-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="card-text">
+                "Setup took 2 hours. Now we modify workflows ourselves without engineering tickets."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Quick Links & Support -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>WorkFlow Pro</h3>
+            <p style="color: var(--text-soft); max-width: 250px;">
+              The modern workspace to automate workflows, align teams, and ship faster.
+            </p>
+          </div>
+          
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+              <a href="#">Features</a>
+              <a href="#">Pricing</a>
+              <a href="#">Integrations</a>
+              <a href="#">Security</a>
+              <a href="#">Changelog</a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Product</h3>
+            <div class="footer-links">
+              <a href="#">Dashboard</a>
+              <a href="#">Automations</a>
+              <a href="#">Templates</a>
+              <a href="#">API Docs</a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Support</h3>
+            <div class="footer-links">
+              <a href="#">Help Center</a>
+              <a href="#">Status</a>
+              <a href="#">Contact Us</a>
+              <a href="#">Live Chat</a>
+              <a href="#">📧 support@workflowpro.com</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <span>© 2025 WorkFlow Pro. All rights reserved. | Privacy · Terms · Security</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
